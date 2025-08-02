@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}" />
+
+    <title>Login</title>
+  </head>
+  <body>
+    <section class="container">
+      <section class="form_container">
+        <div class="top">
+          <h5>Euphoria Login Page</h5>
+        </div>
+        <div class="bottom">
+          <form action="" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}" />
+            <div class="input_container">
+              <label for="id_username"> Username </label>
+              <input id="id_username" name="username" type="text" required />
+            </div>
+            <div class="input_container">
+              <label for="id_password"> Password </label>
+              <input
+                id="id_password"
+                name="password"
+                type="password"
+                required
+              />
+            </div>
+            <div class="submit_container">
+              <button type="submit">Log in</button>
+
+              <a href="{% url 'users:signup' %}">Create Account</a>
+              {% if error %}
+              <p class="error-message" id="errorMessage">{{ message }}</p>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </section>
+    </section>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const errorMsg = document.getElementById("errorMessage");
+        if (errorMsg) {
+          setTimeout(() => {
+            errorMsg.style.display = "none";
+          }, 2000); // 3000ms = 3 seconds
+        }
+      });
+    </script>
+  </body>
+</html>

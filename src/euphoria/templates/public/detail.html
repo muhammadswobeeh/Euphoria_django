@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Euphoria | {{ product.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="icon" href="{% static './assets/Logo.svg' %}" />
+    <script defer src="{% static 'js/product.js' %}"></script>
+  </head>
+  <body>
+    <!-- HEADER SECTION -->
+    <section class="wrapper">
+      <header>
+        <h1>
+          <a href="{% url 'web:index' %}"
+            ><img src="{% static 'assets/Logo.svg' %}" alt="Logo Image"
+          /></a>
+        </h1>
+        <ul class="middle">
+          <li><a href="">Shop</a></li>
+          <li><a href="">Men</a></li>
+          <li><a href="">Women</a></li>
+          <li><a href="">Combos</a></li>
+          <li><a href="">Joggers</a></li>
+        </ul>
+        <ul class="right">
+          <form method="get" action="{% url 'web:index' %}">
+            <li class="input">
+              <img
+                src="{% static 'assets/search.svg' %}"
+                alt="Search"
+                class="searchIcon"
+              />
+              <input
+                type="text"
+                name="q"
+                placeholder="Search"
+                value="{{ query|default:'' }}"
+              />
+            </li>
+          </form>
+
+          <li>
+            {% if user.is_authenticated %}
+            <a href="{% url 'web:wishlist' %}">
+              <img src="{% static 'assets/wishlist.svg' %}" alt="Wishlist" />
+            </a>
+            {% else %}
+            <a href="{% url 'users:login' %}?next={% url 'web:wishlist' %}">
+              <img
+                src="{% static 'assets/wishlist.svg' %}"
+                alt="Wishlist (Login Required)"
+              />
+            </a>
+            {% endif %}
+          </li>
+
+          <li id="account-menu">
+            {% if user.is_authenticated %}
+            <div id="account-icon" style="cursor: pointer">
+              <img
+                src="{% static 'assets/account.svg' %}"
+                alt="Account"
+                style="
+                  display: block;
+                  border-radius: 8px;
+                  background-color: #f6f6f6;
+                  padding: 12px;
+                "
+              />
+            </div>
+
+            <!-- Dropdown for authenticated users -->
+            <div
+              id="account-dropdown"
+              style="
+                display: flex;
+                position: absolute;
+                background: white;
+                align-items: center;
+                gap: 10px;
+                margin-left: -45px;
+              "
+            >
+          
+            </div>
+            {% else %}
+            <a href="{% url 'users:login' %}">
+              <img src="{% static 'assets/account.svg' %}" alt="Account" />
+            </a>
+            {% endif %}
+          </li>
+
+          
+
+          <li>
+            {% if user.is_authenticated %}
+            <a href="{% url 'web:cart' %}">
+              <img src="{% static 'assets/cart.svg' %}" alt="Card" />
+            </a>
+            {% else %}
+            <a href="{% url 'users:login' %}?next={% url 'web:cart' %}">
+              <img
+                src="{% static 'assets/cart.svg' %}"
+                alt="Cart (Login Required)"
+              />
+            </a>
+            {% endif %}
+          </li>
+          {% if user.userprofile.profile_image %}
+          <img
+            id="userProfileImage"
+            src="{{ user.userprofile.profile_image.url }}"
+            alt="Profile Image"
+          />
+          <span id="userName" style="text-transform: capitalize"
+            >{{ user.first_name }}</span
+          >
+          {% else %} {% endif %} {% if user.is_authenticated %}
+          <div class="initial-container" style="position: relative;">
+            <!-- User Initial -->
+            <p class="user-initial" id="initialToggle" style="
+              width: 32px;
+              height: 32px;
+              background-color: #333;
+              color: #fff;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              font-weight: bold;
+              user-select: none;
+            ">
+              {{ user.username|first|upper }}
+            </p>
+        
+            <!-- Hidden Logout Button -->
+            <div id="logoutButton" style="
+              display: none;
+              position: absolute;
+              top: 40px;
+              right: 0;
+              background-color: #fff;
+              border: 1px solid #ccc;
+              padding: 6px 10px;
+              border-radius: 4px;
+            ">
+              <a href="{% url 'users:logout' %}">Logout</a>
+            </div>
+          </div>
+        
+          <script>
+            document.addEventListener("DOMContentLoaded", function () {
+              const initialToggle = document.getElementById("initialToggle");
+              const logoutButton = document.getElementById("logoutButton");
+        
+              initialToggle.addEventListener("click", function () {
+                logoutButton.style.display =
+                  logoutButton.style.display === "none" ? "block" : "none";
+              });
+        
+              // Optional: hide if click outside
+              document.addEventListener("click", function (e) {
+                if (!initialToggle.contains(e.target) && !logoutButton.contains(e.target)) {
+                  logoutButton.style.display = "none";
+                }
+              });
+            });
+          </script>
+        {% endif %}
+          
+          <li>
+            {% if user.is_authenticated %}
+            <a href="{% url 'web:cart' %}">
+              <img src="{% static 'assets/cart.svg' %}" alt="Card" />
+            </a>
+            {% else %}
+            <a href="{% url 'users:login' %}?next={% url 'web:cart' %}">
+              <img
+                src="{% static 'assets/cart.svg' %}"
+                alt="Cart (Login Required)"
+              />
+            </a>
+            {% endif %}
+          </li>
+          {% if user.userprofile.profile_image %}
+          <img
+            id="userProfileImage"
+            src="{{ user.userprofile.profile_image.url }}"
+            alt="Profile Image"
+          />
+          <span id="userName" style="text-transform: capitalize"
+            >{{ user.first_name }}</span
+          >
+          {% else %} {% endif %}
+        </ul>
+        <div class="menubar">
+          <div class="singleBar1"></div>
+          <div class="singleBar2"></div>
+          <div class="singleBar3"></div>
+        </div>
+      </header>
+    </section>
+    <!-- HEADER SECTION -->
+
+    <!-- PRODUCT DETAILING PAGE -->
+    <section id="productPage" style="border-top: 1px solid black">
+      <section class="productPage">
+        <div class="left">
+          <ul>
+            <li><img src="{{ product.image.url }}" alt="Product Image" /></li>
+            <li>
+              <img
+                src="{% static './assets/img-3.jpg' %}"
+                alt="Product Image"
+              />
+            </li>
+            <li>
+              <img
+                src="{% static './assets/img-24.jpg' %}"
+                alt="Product Image"
+              />
+            </li>
+          </ul>
+          <img
+            class="up"
+            src="{% static './assets/arrow-down.svg' %}"
+            alt="upArrow-Btn"
+          />
+          <img
+            class="down"
+            src="{% static './assets/arrow-down.svg' %}"
+            alt="downArrow-Btn"
+          />
+        </div>
+        <div class="detailedImage">
+          <img src="{{ product.image.url }}" alt="Product Image" />
+          <div class="wishImageContainer">
+            {% if user.is_authenticated %}
+              <button class="wishlist-toggle" data-product-id="{{ product.id }}">
+                {% if product.id in wishlist_items %}
+                  <img 
+                    src="{% static 'assets/wishlist-red.svg' %}" 
+                    alt="❤️" 
+                    id="wishlist-icon-{{ product.id }}"
+                  />
+                {% else %}
+                  <img 
+                    src="{% static 'assets/wishlist.svg' %}" 
+                    alt="🤍" 
+                    id="wishlist-icon-{{ product.id }}"
+                  />
+                {% endif %}
+              </button>
+            {% else %}
+              <a href="{% url 'users:login' %}">
+                <img src="{% static 'assets/wishlist.svg' %}" alt="🤍" />
+              </a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="right">
+          <div class="path">
+            <small>Shop</small>
+            <div class="arrow">
+              <img
+                src="{% static './assets/right-arrow-light.svg' %}"
+                alt="rightArrow-Btn"
+              />
+            </div>
+            <small>{{ product.category.gender }}</small>
+            <div class="arrow">
+              <img
+                src="{% static './assets/right-arrow-light.svg' %}"
+                alt="rightArrow-Btn"
+              />
+            </div>
+            <small>{{ product.title }}</small>
+          </div>
+          <h2 style="display: flex; align-items: center">
+            {{ product.title }}
+          </h2>
+          <div class="ratings">
+            <div class="rating">
+  {% with rating=product.rating|floatformat:1 %}
+    {% with full_stars=rating|floatformat:0 %}
+      {% for i in "12345" %}
+        {% if forloop.counter <= full_stars|add:"0" %}
+          <img src="{% static './assets/star.svg' %}" alt="Full Star" />
+        {% elif forloop.counter == full_stars|add:"1" and rating|stringformat:"f"|slice:"-1" >= "4" %}
+          <img src="{% static './assets/star_half.svg' %}" alt="Half Star" />
+        {% else %}
+          <img src="{% static './assets/star_outline.svg' %}" alt="Empty Star" />
+        {% endif %}
+      {% endfor %}
+    {% endwith %}
+  {% endwith %}
+  <small>{{ product.rating }}</small>
+</div>
+
+
+            <div class="review">
+              <img
+                src="{% static './assets/message.svg' %}"
+                alt="Comment Icon"
+              />
+              <small>120 comment</small>
+            </div>
+          </div>
+          <div class="size">
+            <div class="top">
+              <small>Select Size</small>
+              <small class="guide">Size Guide</small>
+              <img src="{% static './assets/arrow-right.svg' %}" alt="rightArrow-Btn" />
+            </div>
+            <div class="bottom">
+              <ul class="sizes" id="size-options">
+                {% for size in product.sizes.all %}
+                  <li class="size-option" data-size="{{ size.id }}">{{ size.value }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+          
+          <div class="colors">
+            <h6>Colours Available</h6>
+            <ul class="color" id="color-options">
+              {% for color in product.colors.all %}
+                <li class="color-option" data-color="{{ color.id }}" style="background-color: {{ color.hex_code }};"></li>
+              {% endfor %}
+            </ul>
+          </div>
+          
+          <div class="buy">
+            {% if user.is_authenticated %}
+              {% if product.id in cart_product_ids %}
+                <a href="{% url 'web:cart' %}" class="cart cart-btn-{{ product.id }}">
+                  <img src="{% static './assets/cart-1.svg' %}" alt="Cart" />Go to cart
+                </a>
+              {% else %}
+                <a href="#" class="cart add-to-cart-btn" data-product-id="{{ product.id }}">
+                  <img src="{% static './assets/cart-1.svg' %}" alt="Cart" />Add to cart
+                </a>
+              {% endif %}
+            {% else %}
+              <a href="{% url 'users:login' %}?next={{ request.path }}" class="cart">
+                <img src="{% static './assets/cart-1.svg' %}" alt="Cart" />Add to cart
+              </a>
+            {% endif %}
+            <div class="price">${{ product.price }}</div>
+          </div>
+          
+          
+          
+          
+          <div class="features">
+            <ul>
+              <li>
+                <div class="img">
+                  <img
+                    src="{% static './assets/credit card.svg' %}"
+                    alt="Credit Card Icon"
+                  />
+                </div>
+                Secure payment
+              </li>
+              <li>
+                <div class="img">
+                  <img
+                    src="{% static './assets/Size&Fit.svg' %}"
+                    alt="Sizes Icon"
+                  />
+                </div>
+                Size & Fit
+              </li>
+              <li>
+                <div class="img">
+                  <img
+                    src="{% static './assets/truck.svg' %}"
+                    alt="Truck Icon"
+                  />
+                </div>
+                Free Shipping
+              </li>
+              <li>
+                <div class="img">
+                  <img
+                    src="{% static './assets/Free-Shipping&Returns.svg' %}"
+                    alt="Shipping Icon"
+                  />
+                </div>
+                Free Shipping & Returns
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT DESCRIPTION SECTION -->
+      <section class="wrapper">
+        <section class="productDescription">
+          <div class="left">
+            <div class="top">
+              <div class="violet"></div>
+              <h3>Product Description</h3>
+            </div>
+            <ul>
+              <li>Description</li>
+              <li>
+                User Comments
+                <div class="count">21</div>
+              </li>
+              <li>
+                Question & Answers
+                <div class="count">40</div>
+              </li>
+            </ul>
+            <p>
+              100% Bio-washed Cotton - makes the fabric extra soft & silky
+              Flexible ribbed crew neck. Precisely stiched with no pilling & no
+              fading. provide all-time comfort. Anytime, anywhere. Infinte range
+              of matte-finish HD prints.
+            </p>
+          </div>
+          <ul class="right">
+            <li>
+              <div class="featureContent">
+                <h5>Fabric</h5>
+                <h6>Bio-washed Cotton</h6>
+              </div>
+            </li>
+            <li>
+              <div class="featureContent">
+                <h5>Pattern</h5>
+                <h6>Printed</h6>
+              </div>
+            </li>
+            <li>
+              <div class="featureContent">
+                <h5>Fit</h5>
+                <h6>Regular-fit</h6>
+              </div>
+            </li>
+            <li>
+              <div class="featureContent">
+                <h5>Neck</h5>
+                <h6>Round Neck</h6>
+              </div>
+            </li>
+            <li>
+              <div class="featureContent">
+                <h5>Sleeve</h5>
+                <h6>Half-sleeves</h6>
+              </div>
+            </li>
+            <li>
+              <div class="featureContent">
+                <h5>Style</h5>
+                <h6>Casual Wear</h6>
+              </div>
+            </li>
+          </ul>
+        </section>
+        </section>
+        <!-- PRODUCT DESCRIPTION SECTION -->
+
+        <!-- SIMILAR PRODUCTS SECTION -->
+        <section id="similar">
+          <section class="wrapper">
+            <section class="similar">
+              <div class="top">
+                <div class="violet"></div>
+                <h3>Similar Products</h3>
+              </div>
+              <ul class="bottom">
+                {% for product in random_products %}
+                <li style="position: relative;">
+                  <div class="wishImageContainer">
+                    {% if user.is_authenticated %}
+                      <button class="wishlist-toggle" data-product-id="{{ product.id }}">
+                        {% if product.id in wishlist_items %}
+                          <img 
+                            src="{% static 'assets/wishlist-red.svg' %}" 
+                            alt="❤️" 
+                            id="wishlist-icon-{{ product.id }}"
+                          />
+                        {% else %}
+                          <img 
+                            src="{% static 'assets/wishlist.svg' %}" 
+                            alt="🤍" 
+                            id="wishlist-icon-{{ product.id }}"
+                          />
+                        {% endif %}
+                      </button>
+                    {% else %}
+                      <a href="{% url 'users:login' %}">
+                        <img src="{% static 'assets/wishlist.svg' %}" alt="🤍" />
+                      </a>
+                    {% endif %}
+                  </div>
+                  
+        
+                  <a href="{% url 'web:detail' category_id=product.category.id product_id=product.id %}">
+                    <div class="similarImageContainer">
+                      <img src="{{ product.image.url }}" alt="{{ product.title }}" />
+                    </div>
+                    <div class="productDetails">
+                      <div class="left">
+                        <h4>{{ product.title }}</h4>
+                        <h5>{{ product.seller }}</h5>
+                      </div>
+                      <div class="right">${{ product.price }}</div>
+                    </div>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </section>
+          </section>
+        </section>
+        <!-- SIMILAR PRODUCTS SECTION -->
+
+
+    <!-- PRODUCT DETAILING PAGE -->
+
+    <!-- FOOTER SECTION -->
+    <footer>
+      <div class="top">
+        <ul>
+          <h3>Need Help</h3>
+          <li><a href="">Contact Us</a></li>
+          <li><a href="">Track Order</a></li>
+          <li><a href="">Returns & Refunds</a></li>
+          <li><a href="">FAQ's</a></li>
+          <li><a href="">Career</a></li>
+        </ul>
+        <ul>
+          <h3>Company</h3>
+          <li><a href="">About Us</a></li>
+          <li><a href="">Euphoria Blog</a></li>
+          <li><a href="">Euphoriastan</a></li>
+          <li><a href="">Collaboration</a></li>
+          <li><a href="">Media</a></li>
+        </ul>
+        <ul>
+          <h3>More Info</h3>
+          <li><a href="">Terms and Conditions</a></li>
+          <li><a href="">Privacy Policy</a></li>
+          <li><a href="">Shipping Policy</a></li>
+          <li><a href="">Sitemap</a></li>
+        </ul>
+        <ul>
+          <h3>Location</h3>
+          <li><a href="">support@euphoria.in</a></li>
+          <li><a href="">Eklingpura Choraha, Ahammed Main Road</a></li>
+          <li>
+            <a href="">(NH 8-Near Mahadev Hotel) Udaipur, India-313002</a>
+          </li>
+        </ul>
+      </div>
+      <div class="middle">
+        <ul class="left">
+          <li>
+            <a href=""
+              ><img src="{% static './assets/facebook.svg' %}" alt="Facebook"
+            /></a>
+          </li>
+          <li>
+            <a href=""
+              ><img src="{% static './assets/instagram.svg' %}" alt="Instagram"
+            /></a>
+          </li>
+          <li>
+            <a href=""
+              ><img src="{% static './assets/twitter.svg' %}" alt="Twitter"
+            /></a>
+          </li>
+          <li>
+            <a href=""
+              ><img src="{% static './assets/linkedin.svg' %}" alt="Linkedin"
+            /></a>
+          </li>
+        </ul>
+        <div class="right">
+          <h3>Download The App</h3>
+          <ul class="apps">
+            <li>
+              <a href=""
+                ><img
+                  src="{% static './assets/playstore.svg' %}"
+                  alt="Playstore"
+                />
+                <div class="right">
+                  <small>Android app on</small>
+                  <h5>Google Play</h5>
+                </div></a
+              >
+            </li>
+            <li>
+              <a href=""
+                ><img src="{% static './assets/phone.svg' %}" alt="Appstore" />
+                <div class="right">
+                  <small>Available on the</small>
+                  <h5>App Store</h5>
+                </div></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="popular">
+        <div class="top">
+          <h3>Popular Categories</h3>
+          <img src="{% static './assets/arrow-down.svg' %}" alt="Arrow-Btn" />
+        </div>
+        <ul class="toggleDown">
+          <li><a href="">Contact Us</a></li>
+          <li><a href="">About Us</a></li>
+          <li><a href="">Terms and Conditions</a></li>
+          <li><a href="">Privacy Policy</a></li>
+          <li><a href="">FAQ's</a></li>
+          <li><a href="">Location</a></li>
+          <li><a href="">Branches</a></li>
+        </ul>
+      </div>
+      <h5>Copyright © 2023 Euphoria Folks Pvt Ltd. All rights reserved.</h5>
+    </footer>
+    <!-- FOOTER SECTION -->
+  </body>
+  <script>
+    // Wishlist toggle logic
+    document.querySelectorAll('.wishlist-toggle').forEach(button => {
+      button.addEventListener('click', function (e) {
+        e.preventDefault();
+        const productId = this.dataset.productId;
+        const icon = document.getElementById(`wishlist-icon-${productId}`);
+  
+        fetch("{% url 'web:toggle_wishlist' %}", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}',
+          },
+          body: `product_id=${productId}`
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'added') {
+            icon.src = "{% static 'assets/wishlist-red.svg' %}";
+          } else if (data.status === 'removed') {
+            icon.src = "{% static 'assets/wishlist.svg' %}";
+          }
+        });
+      });
+    });
+  
+    // Highlight selected size
+    document.querySelectorAll('.size-option').forEach(option => {
+      option.addEventListener('click', function () {
+        document.querySelectorAll('.size-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+  
+    // Highlight selected color
+    document.querySelectorAll('.color-option').forEach(option => {
+      option.addEventListener('click', function () {
+        document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+  
+    // Add to cart logic
+    const cartButtons = document.querySelectorAll('.add-to-cart-btn');
+    cartButtons.forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+  
+        const productId = this.getAttribute('data-product-id');
+        const csrfToken = '{{ csrf_token }}';
+  
+        // Get selected size and color
+        const selectedSize = document.querySelector('.size-option.selected');
+        const selectedColor = document.querySelector('.color-option.selected');
+  
+        if (!selectedSize || !selectedColor) {
+          alert('Please select both size and color.');
+          return;
+        }
+  
+        const sizeId = selectedSize.getAttribute('data-size');
+        const colorId = selectedColor.getAttribute('data-color');
+  
+        fetch("{% url 'web:add_to_cart' 0 %}".replace('0', productId), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken,
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: JSON.stringify({
+            size_id: sizeId,
+            color_id: colorId
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'added') {
+            const button = document.querySelector(`.cart-btn-${productId}`);
+            if (button) return; // already updated
+  
+            const newBtn = document.createElement('a');
+            newBtn.href = "{% url 'web:cart' %}";
+            newBtn.className = `cart cart-btn-${productId}`;
+            newBtn.innerHTML = `<img src="{% static './assets/cart-1.svg' %}" alt="Cart" />Go to cart`;
+  
+            const oldBtn = document.querySelector(`.add-to-cart-btn[data-product-id='${productId}']`);
+            if (oldBtn) oldBtn.replaceWith(newBtn);
+          }
+        });
+      });
+    });
+  </script>
+  
+</html>
